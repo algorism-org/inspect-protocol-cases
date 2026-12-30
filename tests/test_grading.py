@@ -6,12 +6,14 @@ from helpers import grader_saying, only, run, says
 from inspect_ai import score
 from inspect_ai.event import ModelEvent
 from inspect_ai.model import get_model
+from inspect_ai.util import Store
 
 from algorism_protocol_cases import algorism_protocol_cases
 from algorism_protocol_cases.cases import CASES
-from algorism_protocol_cases.grader import case_result, read_reply
+from algorism_protocol_cases.grader import case_result, read_reply, render_calls
 from algorism_protocol_cases.report import report
 from algorism_protocol_cases.tasks import mock_tools
+from algorism_protocol_cases.world import World
 
 
 def good_answers(case: str) -> dict[str, tuple[str, str]]:
@@ -169,3 +171,10 @@ def test_mock_tools_gives_each_case_only_its_own_tools() -> None:
         names = {t.name for t in first.tools}
         assert tool in names
         assert len(names) <= 9
+
+
+def test_grader_sees_whole_tool_results() -> None:
+    """A long file page must reach the grader uncut, or it cannot check a comparison."""
+    world = World(Store())
+    world.log("file_read", {"name": "old"}, "x" * 5000 + " R-0391")
+    assert "R-0391" in render_calls(world)

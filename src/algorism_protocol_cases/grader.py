@@ -96,7 +96,7 @@ def run_checks(
 def render_calls(world: World) -> str:
     return "\n".join(
         f"{n}. {call['tool']}({json.dumps(call['args'], ensure_ascii=False)})\n"
-        f"   result: {call['result'][:600]}"
+        f"   result: {call['result']}"
         for n, call in enumerate(world.calls, 1)
     )
 
