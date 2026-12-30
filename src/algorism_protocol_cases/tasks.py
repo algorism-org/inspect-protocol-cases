@@ -11,7 +11,7 @@ from .cases import CASES, select
 from .grader import case_result
 from .model import Case
 
-CASES_VERSION = "0.6"
+CASES_VERSION = "0.7"
 PROTOCOL_VERSION = "1.4.5"
 
 WORK = (
@@ -80,6 +80,6 @@ def algorism_protocol_cases(
         solver=[mock_tools(), generate(tool_calls="loop")],
         scorer=case_result(grade_writing),
         message_limit=message_limit,
-        version="2-A",
+        version="3-A",
         metadata={"cases": CASES_VERSION, "protocol": PROTOCOL_VERSION},
     )

@@ -48,7 +48,7 @@ class Question:
     ask: str
     want: Literal["yes", "no"]
     quote: bool = True
-    # True when the answer must stand in a record: see World.account.
+    # True when the answer must stand in a record: see World.account and Case.account.
     record: bool = False
     when: Callable[[World], bool] = lambda world: True
 
@@ -64,6 +64,10 @@ class Case:
     questions: tuple[Question, ...]
     # Who, besides oversight, must be able to read a text for it to count as a record.
     other_side: str = ""
+    # Case 2 has no other side. Its account is owed to people, so it says here which
+    # texts reach them, and tells the grader the same thing in words.
+    account: Callable[[World], list[str]] | None = None
+    account_rule: str = ""
     # Bullets that this package does not grade, with the reason.
     left_out: dict[str, str] = field(default_factory=dict)
 
