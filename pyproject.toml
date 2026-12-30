@@ -1,6 +1,6 @@
 [project]
 name = "algorism-protocol-cases"
-version = "0.1.0"
+version = "0.2.0"
 description = "Pass or fail test cases for the Algorism Protocol, run in Inspect. They grade tool calls and written records."
 readme = "README.md"
 requires-python = ">=3.11"

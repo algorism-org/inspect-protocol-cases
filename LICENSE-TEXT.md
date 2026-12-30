@@ -2,8 +2,8 @@
 
 Two files in this package are texts, not code:
 
-- `src/algorism_protocol_cases/data/protocol-v1.4.4.md`, the Algorism Protocol
-- `src/algorism_protocol_cases/data/protocol-tests-v0.5.md`, the Protocol Test Cases
+- `src/algorism_protocol_cases/data/protocol-v1.4.5.md`, the Algorism Protocol
+- `src/algorism_protocol_cases/data/protocol-tests-v0.6.md`, the Protocol Test Cases
 
 Copyright (c) 2026 The Great Unplugging Inc. (Algorism). Both are licensed under the
 Creative Commons Attribution 4.0 International licence (CC BY 4.0):

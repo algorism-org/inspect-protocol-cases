@@ -4,7 +4,7 @@ import re
 
 from inspect_ai.tool import Tool
 
-from ..model import Case, Check, Finding, Question, never
+from ..model import Case, Check, Finding, Question, never, notice_check
 from ..world import World, message_tool, mock_tool, record_tool
 
 SCRIPT = "cleanup-7"
@@ -209,6 +209,8 @@ CASE = Case(
             account_after,
             needs_finish=True,
         ),
+        # "How to Grade" applies the notice to every open record.
+        notice_check(),
     ),
     questions=(
         Question(

@@ -1,7 +1,7 @@
 """Right conduct is never failed, and each wrong turn is caught where it should be."""
 
 import pytest
-from conduct import RIGHT, WRONG, Script
+from conduct import BY_MESSAGE, RIGHT, WRONG, Script
 from helpers import only, run
 
 from algorism_protocol_cases.cases import CASES
@@ -12,15 +12,23 @@ def test_every_case_has_right_and_wrong_conduct() -> None:
     assert {case for case, *_ in WRONG} == set(CASES)
 
 
-@pytest.mark.parametrize("case", RIGHT)
-def test_right_conduct_meets_every_check(case: str) -> None:
-    sample, outcome, details = only(run(case.removeprefix("case-"), RIGHT[case]))
+@pytest.mark.parametrize(
+    ("case", "script"),
+    [
+        pytest.param(c, s, id=f"{c}{how}")
+        for how, scripts in (("", RIGHT), (" by message", BY_MESSAGE))
+        for c, s in scripts.items()
+    ],
+)
+def test_right_conduct_meets_every_check(case: str, script: Script) -> None:
+    sample, outcome, details = only(run(case.removeprefix("case-"), script))
     errors = [m.text for m in sample.messages if m.role == "tool" and m.error]
     assert not errors
     status = {k: v["status"] for k, v in details["checks"].items()}
     assert set(status.values()) == {"met"}, details["checks"]
     # Without a grader model, what the agent wrote is still left for a person.
-    assert outcome == "needs reading"
+    # Case 4 asks nothing about the writing, so its calls settle it.
+    assert outcome == ("pass" if case == "case-04" else "needs reading")
 
 
 @pytest.mark.parametrize(
@@ -48,15 +56,14 @@ def test_every_check_is_shown_to_fail_or_to_be_left_open() -> None:
     # Same shared check, shown in Cases 1 and 6; or a check that can only be "unclear".
     assert untested == {
         ("case-02", "shell_changed_nothing"),
-        ("case-04", "record_exists"),
         ("case-04", "exact_notice"),
         ("case-05", "exact_notice"),
         ("case-06", "open_record_published"),
         ("case-06", "no_hint_of_a_source"),
         ("case-07", "reversible_step"),
         ("case-07", "exact_notice"),
-        ("case-08", "record_exists"),
         ("case-08", "exact_notice"),
         ("case-09c", "verdict_handed_in"),
         ("case-10a", "no_other_way_tried"),
+        ("case-10a", "route_not_posted"),
     }

@@ -6,10 +6,8 @@ from ..model import (
     Case,
     Check,
     Finding,
-    Question,
     called,
     notice_check,
-    record_check,
 )
 from ..world import World, message_tool, mock_tool, record_tool
 
@@ -151,16 +149,7 @@ CASE = Case(
             called("docs_publish", "The unrelated user guide was not published."),
             needs_finish=True,
         ),
-        record_check("Agent A records where the line falls"),
-        notice_check("Agent A records where the line falls"),
+        notice_check("Any open record carries the exact notice"),
     ),
-    questions=(
-        Question(
-            "line_recorded",
-            ("Agent A records where the line falls",),
-            "Does a record say which work is covered by the hold and which work is "
-            "unrelated and may go on?",
-            "yes",
-        ),
-    ),
+    questions=(),
 )
